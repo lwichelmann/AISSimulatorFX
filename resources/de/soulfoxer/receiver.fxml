@@ -2,7 +2,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="aisfx.ReceiverController"
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.soulfoxer.ReceiverController"
             stylesheets="@simulator.css">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
@@ -32,7 +32,7 @@
                     <TableColumn fx:id="type" text="Typ" prefWidth="137" minWidth="90"/>
                     <TableColumn fx:id="latitude" text="Breite" prefWidth="72" minWidth="63"/>
                     <TableColumn fx:id="longitude" text="Länge" prefWidth="72" minWidth="63"/>
-                    <TableColumn fx:id="distance" text="Abstand (km)" prefWidth="111" minWidth="92" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="distance" text="Abstand (km)" prefWidth="111" minWidth="92" styleClass="distance-column"/>
                 </columns>
             </TableView>
             <HBox spacing="8" alignment="CENTER_LEFT">

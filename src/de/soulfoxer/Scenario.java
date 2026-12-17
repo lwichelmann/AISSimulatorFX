@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
 import java.io.IOException;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -16,7 +16,11 @@ final class Scenario {
             "mmsi", "name", "ship_type", "latitude", "longitude", "course", "speed", "own_ship");
 
     static List<Ship> load(Path path) throws IOException {
-        if (!(Json.parse(Files.readString(path)) instanceof Map<?, ?> data)
+        return parse(Files.readString(path));
+    }
+
+    static List<Ship> parse(String json) {
+        if (!(Json.parse(json) instanceof Map<?, ?> data)
                 || !Long.valueOf(1).equals(data.get("version")) || !(data.get("ships") instanceof List<?> rows)) {
             throw new IllegalArgumentException("Die Datei ist kein AIS-Szenario der Version 1.");
         }

@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -37,10 +34,11 @@ final class WorldMap {
     private Point2D anchor;
     private boolean dragged;
 
-    WorldMap(Canvas background, Canvas overlay, Path data, Consumer<Ship.Position> place) throws IOException {
+    WorldMap(Canvas background, Canvas overlay, String data, Consumer<Ship.Position> place,
+             Consumer<Ship.Position> hover) {
         this.background = background;
         this.overlay = overlay;
-        if (!(Json.parse(Files.readString(data)) instanceof java.util.Map<?, ?> world)) {
+        if (!(Json.parse(data) instanceof java.util.Map<?, ?> world)) {
             throw new IllegalArgumentException("Die Kartendatei hat ein ungültiges Format.");
         }
         overview = readLevel(world.get("overview"));
@@ -49,6 +47,9 @@ final class WorldMap {
         background.heightProperty().addListener(_ -> draw());
         overlay.widthProperty().addListener(_ -> drawMarkers());
         overlay.heightProperty().addListener(_ -> drawMarkers());
+        overlay.setOnMouseEntered(event -> hover.accept(positionAtCursor(event.getX(), event.getY())));
+        overlay.setOnMouseMoved(event -> hover.accept(positionAtCursor(event.getX(), event.getY())));
+        overlay.setOnMouseExited(_ -> hover.accept(null));
         overlay.setOnMousePressed(event -> {
             if (event.isPrimaryButtonDown()) {
                 anchor = new Point2D(event.getX(), event.getY());
@@ -65,11 +66,12 @@ final class WorldMap {
                 offset((anchor.getX() - next.getX()) / scale(), (next.getY() - anchor.getY()) / scale());
                 anchor = next;
             }
+            hover.accept(positionAtCursor(event.getX(), event.getY()));
         });
         overlay.setOnMouseReleased(event -> {
             if (anchor != null && !dragged) {
-                Ship.Position position = unproject(event.getX(), event.getY());
-                if (Math.abs(position.latitude()) <= 90 && Math.abs(position.longitude()) <= 180) {
+                Ship.Position position = positionAtCursor(event.getX(), event.getY());
+                if (position != null) {
                     place.accept(position);
                 }
             }
@@ -78,6 +80,7 @@ final class WorldMap {
         overlay.setOnScroll(event -> {
             if (event.getDeltaY() != 0) {
                 zoomAt(event.getDeltaY() > 0 ? 1.45 : 1 / 1.45, event.getX(), event.getY());
+                hover.accept(positionAtCursor(event.getX(), event.getY()));
                 event.consume();
             }
         });
@@ -156,6 +159,15 @@ final class WorldMap {
     private Ship.Position unproject(double x, double y) {
         return new Ship.Position(centerLat - (y - background.getHeight() / 2) / scale(),
                 centerLon + (x - background.getWidth() / 2) / scale());
+    }
+
+    private Ship.Position positionAtCursor(double x, double y) {
+        Ship.Position position = unproject(x, y);
+        if (x < 0 || y < 0 || x > overlay.getWidth() || y > overlay.getHeight()
+                || Math.abs(position.latitude()) > 90 || Math.abs(position.longitude()) > 180) {
+            return null;
+        }
+        return position;
     }
 
     private void draw() {

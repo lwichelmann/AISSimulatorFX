@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -15,6 +17,15 @@ final class Json {
 
     private Json(String input) {
         this.input = input.startsWith("\uFEFF") ? input.substring(1) : input;
+    }
+
+    static String readResource(String name) throws IOException {
+        try (var stream = Json.class.getResourceAsStream(name)) {
+            if (stream == null) {
+                throw new IOException("Mitgelieferte Datei fehlt: " + name);
+            }
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
     }
 
     static Object parse(String input) {

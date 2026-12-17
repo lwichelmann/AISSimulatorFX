@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
 import java.io.File;
 import java.io.IOException;
@@ -64,6 +64,7 @@ public final class SimulatorController {
     private Timeline timer;
     private Simulation simulation;
     private Path scenarioPath;
+    private CoordinateDraft coordinateDraft;
 
     @FXML private void initialize() {
         shipTable.setItems(ships);
@@ -88,12 +89,14 @@ public final class SimulatorController {
         }
     }
 
-    void attachMap(Path data) throws IOException {
-        map = new WorldMap(worldCanvas, markerCanvas, data, this::placeOnMap);
+    void attachMap() throws IOException {
+        map = new WorldMap(worldCanvas, markerCanvas, Json.readResource("ais_world_land.json"),
+                this::placeOnMap, this::previewCoordinates);
     }
 
-    void loadDemo(Path path) throws IOException {
-        applyScenario(path, Scenario.load(path));
+    void loadDemo() throws IOException {
+        String demoFile = "kiel-demo.json";
+        applyScenario(Path.of(demoFile), Scenario.parse(Json.readResource(demoFile)));
         portField.setText("10111");
     }
 
@@ -111,22 +114,55 @@ public final class SimulatorController {
         map.focus(simulation == null ? selected.positionAt(0) : simulation.position(selected));
     }
 
+    private void previewCoordinates(Ship.Position position) {
+        if (position == null) {
+            endCoordinatePreview();
+            return;
+        }
+        if (coordinateDraft == null) {
+            coordinateDraft = new CoordinateDraft(latitudeField.getText(), longitudeField.getText());
+            latitudeField.setEditable(false);
+            longitudeField.setEditable(false);
+        }
+        displayCoordinates(position);
+    }
+
+    private void endCoordinatePreview() {
+        if (coordinateDraft != null) {
+            latitudeField.setText(coordinateDraft.latitude());
+            longitudeField.setText(coordinateDraft.longitude());
+            latitudeField.setEditable(true);
+            longitudeField.setEditable(true);
+            coordinateDraft = null;
+        }
+    }
+
+    private void displayCoordinates(Ship.Position position) {
+        latitudeField.setText(formatCoordinate(position.latitude(), "%.6f %c", 'N', 'S'));
+        longitudeField.setText(formatCoordinate(position.longitude(), "%.6f %c", 'E', 'W'));
+    }
+
+    private static String formatCoordinate(double degrees, String format, char positive, char negative) {
+        return String.format(Locale.ROOT, format, Math.abs(degrees), degrees < 0 ? negative : positive);
+    }
+
     private void placeOnMap(Ship.Position position) {
         if (simulation != null) {
             return;
         }
-        latitudeField.setText(String.format(Locale.ROOT, "%.6f", position.latitude()));
-        longitudeField.setText(String.format(Locale.ROOT, "%.6f", position.longitude()));
+        endCoordinatePreview();
+        displayCoordinates(position);
         map.setPreview(position);
         status.setText("Startposition gewählt. Klicke auf Hinzufügen oder Übernehmen.");
     }
 
     private void showShip(Ship ship) {
+        endCoordinatePreview();
         mmsiField.setText(ship.mmsi());
         nameField.setText(ship.name());
         shipType.setValue(ship.type());
-        latitudeField.setText(Double.toString(ship.latitude()));
-        longitudeField.setText(Double.toString(ship.longitude()));
+        latitudeField.setText(formatCoordinate(ship.latitude(), "%s %c", 'N', 'S'));
+        longitudeField.setText(formatCoordinate(ship.longitude(), "%s %c", 'E', 'W'));
         courseField.setText(Double.toString(ship.course()));
         speedField.setText(Double.toString(ship.speed()));
         ownShip.setSelected(ship.ownShip());
@@ -134,6 +170,7 @@ public final class SimulatorController {
     }
 
     @FXML private void newShip() {
+        endCoordinatePreview();
         shipTable.getSelectionModel().clearSelection();
         for (TextField field : List.of(mmsiField, nameField, latitudeField, longitudeField, courseField, speedField)) {
             field.clear();
@@ -156,10 +193,11 @@ public final class SimulatorController {
     }
 
     private void saveShip(int index) {
+        endCoordinatePreview();
         try {
             Ship ship = new Ship(mmsiField.getText().strip(), nameField.getText().strip().toUpperCase(Locale.ROOT),
-                    shipType.getValue(), decimal(latitudeField), decimal(longitudeField),
-                    decimal(courseField), decimal(speedField), ownShip.isSelected());
+                    shipType.getValue(), coordinate(latitudeField, 'N', 'S'), coordinate(longitudeField, 'E', 'W'),
+                    decimal(courseField.getText()), decimal(speedField.getText()), ownShip.isSelected());
             var changed = new ArrayList<>(ships);
             if (index < 0) {
                 changed.add(ship);
@@ -183,8 +221,23 @@ public final class SimulatorController {
         }
     }
 
-    private static double decimal(TextField field) {
-        return Double.parseDouble(field.getText().strip().replace(',', '.'));
+    private static double coordinate(TextField field, char positive, char negative) {
+        String text = field.getText().strip();
+        if (!text.isEmpty()) {
+            char direction = Character.toUpperCase(text.charAt(text.length() - 1));
+            if (direction == positive || direction == negative) {
+                double degrees = decimal(text.substring(0, text.length() - 1));
+                if (degrees < 0) {
+                    throw new NumberFormatException("Negative Koordinate mit Himmelsrichtung");
+                }
+                return direction == negative ? -degrees : degrees;
+            }
+        }
+        return decimal(text);
+    }
+
+    private static double decimal(String text) {
+        return Double.parseDouble(text.strip().replace(',', '.'));
     }
 
     @FXML private void removeShip() {
@@ -317,6 +370,8 @@ public final class SimulatorController {
         map.setMarkers(ships.stream().map(ship -> new WorldMap.Marker(ship, positions == null
                 ? new Ship.Position(ship.latitude(), ship.longitude()) : positions.get(ship.mmsi()))).toList());
     }
+
+    private record CoordinateDraft(String latitude, String longitude) {}
 
     void close() {
         if (timer != null) {

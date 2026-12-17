@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
-import java.nio.file.Path;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -16,8 +15,7 @@ public final class ReceiverApp extends Application {
     }
 
     @Override public void start(Stage stage) throws Exception {
-        Path layout = Path.of("src", "aisfx", "receiver.fxml");
-        FXMLLoader loader = new FXMLLoader(layout.toUri().toURL());
+        FXMLLoader loader = new FXMLLoader(ReceiverApp.class.getResource("receiver.fxml"));
         loader.setClassLoader(ReceiverApp.class.getClassLoader());
         loader.setControllerFactory(type -> new ReceiverController());
         Scene scene = new Scene(loader.load(), 910, 740);

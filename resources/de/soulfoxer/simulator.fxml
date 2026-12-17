@@ -3,7 +3,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="aisfx.SimulatorController"
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="de.soulfoxer.SimulatorController"
             stylesheets="@simulator.css">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
@@ -34,7 +34,7 @@
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Natural Earth" styleClass="hint"/>
                 </HBox>
-                <Label text="Klick setzt die Startposition · Ziehen verschiebt die Karte · Mausrad zoomt" wrapText="true" styleClass="hint"/>
+                <Label text="Maus zeigt Koordinaten · Klick übernimmt · Ziehen verschiebt · Mausrad zoomt" wrapText="true" styleClass="hint"/>
             </VBox>
             <VBox minWidth="370" prefWidth="390" maxWidth="430" spacing="10">
                 <TableView fx:id="shipTable" minHeight="105" prefHeight="155" VBox.vgrow="ALWAYS">

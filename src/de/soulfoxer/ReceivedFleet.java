@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-package aisfx;
+package de.soulfoxer;
 
 import java.net.SocketAddress;
 import java.time.Duration;

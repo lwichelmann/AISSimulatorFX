@@ -30,6 +30,7 @@
 .hint { -fx-text-fill: #486474; }
 .legend-own { -fx-text-fill: #146070; -fx-font-weight: bold; }
 .legend-target { -fx-text-fill: #a44832; -fx-font-weight: bold; }
+.table-cell.distance-column { -fx-alignment: center-right; }
 .status {
     -fx-padding: 8 10;
     -fx-background-color: #dce8ee;
