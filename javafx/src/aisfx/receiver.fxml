@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="aisfx.ReceiverController"
+            stylesheets="@simulator.css">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
+            <Label text="AIS-Empfänger" styleClass="title"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="10" styleClass="workspace">
+            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="card">
+                <ComboBox fx:id="protocol" prefWidth="85"/>
+                <TextField fx:id="address" text="127.0.0.1" promptText="Bind-Adresse" prefWidth="120"/>
+                <TextField fx:id="port" text="10110" promptText="Port" prefWidth="75"/>
+                <Button fx:id="connect" text="Empfang starten" onAction="#start" styleClass="primary"/>
+                <Button fx:id="disconnect" text="Stoppen" onAction="#stop" disable="true"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label fx:id="ownStatus" text="Warte auf Eigenschiff" styleClass="section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="countStatus" text="0 Kontakte · 0 Sätze" styleClass="hint"/>
+            </HBox>
+            <TableView fx:id="table" prefHeight="285" minHeight="145" VBox.vgrow="ALWAYS">
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
+                <placeholder><Label text="Warte auf AIS-Kontakte" styleClass="hint"/></placeholder>
+                <columns>
+                    <TableColumn fx:id="mmsi" text="MMSI" prefWidth="90" minWidth="82"/>
+                    <TableColumn fx:id="name" text="Schiff" prefWidth="130" minWidth="90"/>
+                    <TableColumn fx:id="type" text="Typ" prefWidth="137" minWidth="90"/>
+                    <TableColumn fx:id="latitude" text="Breite" prefWidth="72" minWidth="63"/>
+                    <TableColumn fx:id="longitude" text="Länge" prefWidth="72" minWidth="63"/>
+                    <TableColumn fx:id="distance" text="Abstand (km)" prefWidth="111" minWidth="92" style="-fx-alignment: CENTER-RIGHT;"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="NMEA-Rohdaten · live" styleClass="section"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Anzeige leeren" onAction="#clearLog"/>
+            </HBox>
+            <TextArea fx:id="raw" editable="false" wrapText="false" prefHeight="206" minHeight="100"
+                      style="-fx-font-family: 'Consolas'; -fx-font-size: 12;" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="status" text="Wähle die Verbindung und starte den Empfang." maxWidth="Infinity"
+               wrapText="true" styleClass="status">
+            <BorderPane.margin><Insets top="0" right="16" bottom="12" left="16"/></BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>

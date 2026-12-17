@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "ships": [
+    {
+      "mmsi": "211990000",
+      "name": "KIEL OWN",
+      "ship_type": "Unbekannt",
+      "latitude": 54.477,
+      "longitude": 10.245,
+      "course": 25.0,
+      "speed": 7.0,
+      "own_ship": true
+    },
+    {
+      "mmsi": "211990001",
+      "name": "BALTIC AMBER",
+      "ship_type": "Tanker",
+      "latitude": 54.5235,
+      "longitude": 10.27,
+      "course": 42.0,
+      "speed": 12.0,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990002",
+      "name": "BALTIC JADE",
+      "ship_type": "Tanker",
+      "latitude": 54.507,
+      "longitude": 10.192,
+      "course": 216.0,
+      "speed": 11.0,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990003",
+      "name": "BALTIC QUARTZ",
+      "ship_type": "Tanker",
+      "latitude": 54.488,
+      "longitude": 10.328,
+      "course": 270.0,
+      "speed": 10.5,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990004",
+      "name": "BALTIC TOPAZ",
+      "ship_type": "Tanker",
+      "latitude": 54.447,
+      "longitude": 10.228,
+      "course": 22.0,
+      "speed": 8.5,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990005",
+      "name": "BALTIC ONYX",
+      "ship_type": "Tanker",
+      "latitude": 54.51,
+      "longitude": 10.322,
+      "course": 247.0,
+      "speed": 12.5,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990006",
+      "name": "KUTTER LUV",
+      "ship_type": "Fischereifahrzeug",
+      "latitude": 54.492,
+      "longitude": 10.171,
+      "course": 80.0,
+      "speed": 5.2,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990007",
+      "name": "KUTTER LEE",
+      "ship_type": "Fischereifahrzeug",
+      "latitude": 54.454,
+      "longitude": 10.207,
+      "course": 40.0,
+      "speed": 4.5,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990008",
+      "name": "KUTTER BRIESE",
+      "ship_type": "Fischereifahrzeug",
+      "latitude": 54.459,
+      "longitude": 10.297,
+      "course": 355.0,
+      "speed": 4.2,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990009",
+      "name": "KUTTER LOTSE",
+      "ship_type": "Fischereifahrzeug",
+      "latitude": 54.521,
+      "longitude": 10.235,
+      "course": 115.0,
+      "speed": 5.8,
+      "own_ship": false
+    },
+    {
+      "mmsi": "211990010",
+      "name": "KUTTER MOEWE",
+      "ship_type": "Fischereifahrzeug",
+      "latitude": 54.475,
+      "longitude": 10.31,
+      "course": 310.0,
+      "speed": 5.1,
+      "own_ship": false
+    }
+  ]
+}

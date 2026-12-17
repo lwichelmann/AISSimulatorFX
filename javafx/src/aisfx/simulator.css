@@ -1,0 +1,46 @@
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: #edf2f5;
+    -fx-text-fill: #193444;
+}
+
+.header {
+    -fx-padding: 13 16;
+    -fx-background-color: #17384a;
+}
+
+.title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+
+.workspace { -fx-padding: 14 16 10 16; }
+.map { -fx-background-color: #e7f2f7; -fx-border-color: #a7bdc8; -fx-cursor: crosshair; }
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cedae1;
+    -fx-padding: 9;
+}
+
+.section { -fx-font-weight: bold; -fx-text-fill: #193444; }
+.hint { -fx-text-fill: #486474; }
+.legend-own { -fx-text-fill: #146070; -fx-font-weight: bold; }
+.legend-target { -fx-text-fill: #a44832; -fx-font-weight: bold; }
+.status {
+    -fx-padding: 8 10;
+    -fx-background-color: #dce8ee;
+    -fx-background-radius: 5;
+    -fx-text-fill: #224553;
+}
+
+.button { -fx-cursor: hand; }
+.button.primary {
+    -fx-background-color: #17637a;
+    -fx-text-fill: white;
+}
+.button.primary:hover { -fx-background-color: #20546a; }
+.button.primary:focused { -fx-border-color: #86c3d6; -fx-border-radius: 4; }
